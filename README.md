@@ -141,7 +141,6 @@ the hosted app (`python -m scam_shield.web`).
 
 ## Roadmap
 
-- Forward-to-check email address and SMS number for seniors
 - Call screening: live transcript scoring + "ask for the safe word" prompt
 - Family dashboard: alerts to adult children when a high-risk message arrives
 - Deepfake-voice artefact detection on recordings
