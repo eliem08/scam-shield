@@ -119,6 +119,26 @@ scam-shield safeword set "purple pancakes" && scam-shield safeword verify "purpl
 scam-shield learn examples/reported.csv
 ```
 
+## Forward to check
+
+Forward a suspicious text or email to scam-shield and the verdict comes back the same way. These routes run in
+the hosted app (`python -m scam_shield.web`).
+
+- **Text:** point your Twilio number's "A message comes in" webhook at `https://<your app>/twilio/inbound` and set
+  `TWILIO_AUTH_TOKEN` and `PUBLIC_URL`. Requests without a valid Twilio signature are refused. The verdict goes
+  back as a reply text.
+- **Email:** point a Postmark inbound webhook at `https://USER:PASSWORD@<your app>/email/inbound`, with the same
+  pair set as `INBOUND_EMAIL_USER` and `INBOUND_EMAIL_PASSWORD`. The verdict is emailed back through your mail
+  account (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`).
+  - For a forwarded email, the original sender on the `From:` line is checked for lookalike domains too.
+- **Who gets answers:** an email's From can be forged, so a reply could reach someone who never wrote.
+  - `SCAM_SHIELD_ALLOWED_SENDERS` (addresses, `@domains`, phone numbers) limits replies to your family or team.
+  - Every sender is capped at `SCAM_SHIELD_DAILY_REPLIES` a day (default 20).
+  - Automatic mail is never answered, so two auto-responders cannot loop.
+- **Nothing forwarded is stored.** Without the secrets set, both routes answer 503 and do nothing.
+- **Not yet tested live:** tested with signed requests to a local server and a stand-in mail server, not with a
+  real Twilio number or Postmark account.
+
 ## Roadmap
 
 - Forward-to-check email address and SMS number for seniors
